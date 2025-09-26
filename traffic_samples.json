@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Test Case 1: Safe Request",
+    "request_data": {
+      "method": "GET",
+      "url": "/index.html",
+      "headers": {
+        "User-Agent": "Mozilla/5.0"
+      },
+      "body": null
+    }
+  },
+  {
+    "name": "Test Case 2: XSS Attack",
+    "request_data": {
+      "method": "GET",
+      "url": "/search?query=<script>alert('XSS')</script>",
+      "headers": {
+        "User-Agent": "HackerBrowser 1.0"
+      },
+      "body": null
+    }
+  },
+  {
+    "name": "Test Case 3: SQL Injection",
+    "request_data": {
+      "method": "POST",
+      "url": "/login",
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "body": "username=' OR 1=1 --&password=anything"
+    }
+  },
+  {
+    "name": "Test Case 4: Directory Traversal",
+    "request_data": {
+      "method": "GET",
+      "url": "/get_file?name=../../../../etc/passwd",
+      "headers": {},
+      "body": null
+    }
+  }
+]
